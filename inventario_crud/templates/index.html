@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Inventario</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Gestión de Inventario</h1>
+    </header>
+
+    <div class="container">
+        <form action="/agregar" method="post">
+            <label>Nombre:</label>
+            <input type="text" name="nombre" required>
+            <label>Cantidad:</label>
+            <input type="text" name="cantidad" required>
+            <label>Precio:</label>
+            <input type="text" name="precio" required>
+            <button type="submit">Agregar</button>
+        </form>
+
+        <h2>Productos</h2>
+        <ul>
+            {% for producto in inventario %}
+                <li>
+                    <span>{{ loop.index }}. {{ producto.nombre }} | Cant: {{ producto.cantidad }} | Precio: {{ producto.precio }}</span>
+                    <a href="/eliminar/{{ loop.index0 }}">Eliminar</a>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
